@@ -7,6 +7,7 @@ EE 471 Mini Project 4. Django backend running as a Docker container on an Azure 
 | Method | Path | Body (multipart) | Response |
 |---|---|---|---|
 | POST | `/get/resolution` | `image`: image file | `{"width": W, "height": H}` |
+| POST | `/convert/grayscale` | `image`: image file | grayscale PNG image |
 
 ## CI/CD
 
