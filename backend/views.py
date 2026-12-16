@@ -1,4 +1,6 @@
-from django.http import JsonResponse
+import io
+
+from django.http import HttpResponse, JsonResponse
 from django.views.decorators.http import require_POST
 from PIL import Image, UnidentifiedImageError
 
@@ -22,3 +24,13 @@ def get_resolution(request):
         return error
     width, height = image.size
     return JsonResponse({"width": width, "height": height})
+
+
+@require_POST
+def convert_grayscale(request):
+    image, error = open_uploaded_image(request)
+    if error:
+        return error
+    buffer = io.BytesIO()
+    image.convert("L").save(buffer, format="PNG")
+    return HttpResponse(buffer.getvalue(), content_type="image/png")
